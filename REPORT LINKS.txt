@@ -1,0 +1,8 @@
+//DEMO
+="http://advatek.myftp.org/CapeBald/Attendance/ScheduleAdjustment?emplNo=" + Fields!EmplNo.Value.ToString()
+
+//LOCAL
+="http://localhost:52134/Attendance/ScheduleAdjustment?emplNo=" + Fields!EmplNo.Value.ToString()
+
+//LIVE
+="CapeBald/Attendance/ScheduleAdjustment?emplNo=" + Fields!EmplNo.Value.ToString()

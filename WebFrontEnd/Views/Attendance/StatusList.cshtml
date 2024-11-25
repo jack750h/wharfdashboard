@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Model.Status>
+
+@{
+    ViewBag.Title = "Status List";
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Attendance", null, new { @class = "btn btn-danger" })
+        <h2>Status List</h2>
+
+        <p>
+            @Html.ActionLink("Create New", "AddNewStatus", null, new { @class = "btn btn-secondary" })
+        </p>
+        <table class="table table-striped table-dark">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.StatusName)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                if (item.Enabled == true)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.StatusName)
+                        </td>
+                        @if (item.StatusID == 1 || item.StatusID == 2)
+                        {
+                            <td></td>
+                        }
+                        else
+                        {
+                            <td>
+                                @Html.ActionLink("Edit", "EditStatus", new { id = item.StatusID }, new { @class = "btn btn-secondary" })
+                            </td>
+                        }
+                    </tr>
+                }
+                else
+                {
+                    <tr class="table-danger">
+                        <td>
+                            @Html.DisplayFor(modelItem => item.StatusName)
+                        </td>
+                        @if (item.StatusID == 1 || item.StatusID == 2)
+                        {
+                            <td></td>
+                        }
+                        else
+                        {
+                            <td>
+                                @Html.ActionLink("Edit", "EditStatus", new { id = item.StatusID }, new { @class = "btn btn-secondary" })
+                            </td>
+                        }
+                    </tr>
+                }
+            }
+
+        </table>
+        </div></div>

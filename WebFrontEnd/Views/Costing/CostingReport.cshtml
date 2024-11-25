@@ -1,0 +1,36 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "Costing Report";
+}
+<br />
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Costing", null, new { @class = "btn btn-danger" })
+        <br />
+        <br />
+        @using (Html.BeginForm())
+        {
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                        @Html.DropDownList("payWeekNo", new SelectList(ViewBag.PayPeriods, "PayWeekNo", "PayWeek"), new { @class = "form-control" })
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                        <input type="submit" value="Filter by Pay Week" class="btn btn-dark">
+                    </div>
+                </div>
+            </div>
+        }
+        @if ((int)ViewBag.Count > 0)
+        {
+            <br />
+            <div class="text-center">
+                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+            </div>
+        }
+        else
+        {
+            <br />
+            <h3>There are no results.</h3>
+        }
+        </div></div>

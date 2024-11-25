@@ -1,0 +1,34 @@
+﻿
+@{
+    ViewBag.Title = "FilterByWharf";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "WharfTransacitons", null, new { @class = "btn btn-danger mb-3" })
+        <h2>Filter By Wharf</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            <div class="form-horizontal">
+                <div class="form-group">
+                    Wharf
+                    <div class="col">
+                        @Html.DropDownList("wharfID", new SelectList(ViewBag.Locations, "LocationID", "LocationName"), new { @class = "form-control mb-3 mt-3" })
+                    </div>
+                </div>
+
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col">
+                        <input type="submit" value="Filter" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,69 @@
+﻿@model Model.Login
+
+@{
+    ViewBag.Title = "Create Account";
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3" })
+        <h2>Create Account</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <hr />
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Username, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Password, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.EditorFor(model => model.Password, new { htmlAttributes = new { @class = "form-control", @type = "password" } })
+                        @Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.Label("Confirm Password", htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.TextBox("confirmPassword", null, new { @class = "form-control", @type = "password" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Access, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("Access", new SelectList(ViewBag.Access, "ID", "Access"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.LocationID, htmlAttributes: new { @class = "control-label col" })
+                    <div class="col">
+                        @Html.DropDownList("LocationID", new SelectList(ViewBag.Locations, "LocationId", "LocationName"), new { @class = "form-control" })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col">
+                        <input type="submit" value="Create" class="btn btn-secondary" />
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col text-danger">
+                        @ViewBag.Msg
+                    </div>
+                </div>
+            </div>
+        }
+        </div></div>

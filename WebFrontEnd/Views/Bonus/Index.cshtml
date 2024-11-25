@@ -1,0 +1,29 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger" })
+
+        <h2>Bonus Module</h2>
+
+        <div class="card-group">
+            <div class="card text-center">
+                <div class="card-body">
+                    <a href="/Bonus/BonusA"><i class="fas fa-file-contract fa-3x"></i></a>
+                    <h5 class="card-title">Bonus A Report</h5>
+                    <p class="card-text">Generate current and historical reports on employee's bonus A.</p>
+                    @Html.ActionLink("Go", "BonusA", null, new { @class = "btn btn-primary" })
+                </div>
+            </div>
+            <div class="card text-center">
+                <div class="card-body">
+                    <a href="/Bonus/BonusC"><i class="fas fa-scroll fa-3x"></i></a>
+                    <h5 class="card-title">Bonus C Report</h5>
+                    <p class="card-text">Generate current and historical reports on employee's bonus C.</p>
+                    @Html.ActionLink("Go", "BonusC", null, new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+        </div></div>

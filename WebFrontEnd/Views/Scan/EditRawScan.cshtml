@@ -1,0 +1,98 @@
+﻿@model Model.Scan
+@using Model;
+
+@{
+    ViewBag.Title = "Edit Raw Scan";
+}
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ViewRawScans", new { date = (int)Session["Scan_PayWeek"], emplNo = (int)Session["Scan_EmplNoInt"] }, new { @class = "btn btn-danger mb-3" })
+        <br />
+        <h2>Edit Raw Scan</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                @Html.HiddenFor(model => model.InsDateTime)
+                @Html.HiddenFor(model => model.IsActive)
+                @Html.HiddenFor(model => model.Source)
+                @Html.HiddenFor(model => model.State)
+                @Html.HiddenFor(model => model.WorkDay)
+                @Html.HiddenFor(model => model.CardNo)
+                @Html.HiddenFor(model => model.ClockNo)
+                @Html.HiddenFor(model => model.ScanDate)
+                @Html.HiddenFor(model => model.ScaniTime)
+                @Html.HiddenFor(model => model.DisplayScanDate)
+                @Html.HiddenFor(model => model.DisplayScanTime)
+                @Html.Hidden("oEmplNo", (int)ViewBag.OEmplNo)
+                @Html.Hidden("oWorkDay", (int)ViewBag.OWorkDay)
+                @Html.Hidden("oClockNo", (int)ViewBag.OClockNo)
+                @Html.Hidden("oFuncNo", (int)ViewBag.OFuncNo)
+                @Html.Hidden("oCardNo", (int)ViewBag.OCardNo)
+                @Html.Hidden("oPayWeekNo", (int)ViewBag.OPayWeekNo)
+                @Html.Hidden("oScaniTime", (int)ViewBag.OScaniTime)
+                @Html.Hidden("oStatus", (string)ViewBag.OStatus)
+                <hr />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PayWeekNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownList("PayWeekNo", new SelectList(ViewBag.PayPeriods, "PayWeekNo", "PayWeek", (int)Session["Scan_PayWeek"]), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.EmplNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.EmplNo, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+
+                <!--Make this a dropdown-->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Status, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownList("Status", new SelectList(ViewBag.Statuses), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <!--Make this time picker?-->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ScaniTime, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.TextBox("time", (string)ViewBag.Time, new { @class = "form-control", @type = "time" })
+                    </div>
+                </div>
+
+                <!--Make this a date picker?-->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ScanDate, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.TextBox("date", (string)ViewBag.Date, new { @class = "form-control", @type = "date" })
+                    </div>
+                </div>
+
+                <!--Make this a dropdown-->
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FunctionNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.FunctionNo, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10 text-danger">
+                        @ViewBag.Msg
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Save" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

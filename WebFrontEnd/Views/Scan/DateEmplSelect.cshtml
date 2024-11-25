@@ -1,0 +1,77 @@
+﻿
+@{
+    ViewBag.Title = "DateEmplSelect";
+}
+<!--http://192.168.1.114/attendancetracker/-->
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#emplNo").autocomplete({
+            source: function (request, response) {
+                $.ajax({
+                    url: "/AttendanceTracker/Attendance/GetEmployees1",
+                    type: "POST",
+                    dataType: "json",
+                    data: { Prefix: request.term },
+                    success: function (data) {
+                        response($.map(data, function (item) {
+                            return { label: item.FullName, value: item.FullName };
+                        }))
+
+                    }
+                })
+            },
+            messages: {
+                noResults: "", results: ""
+            }
+        });
+    })
+</script>
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger" })
+
+        <h2>Edit Raw Scans</h2>
+
+        <div class="text-center" hidden="hidden" id="loadingGif">
+            <img src="~/content/images/loadingh.gif" style="width:30%;height:auto;" />
+        </div>
+        <script type="text/javascript">
+            function showLoading() {
+                var ele = document.getElementById('loadingGif');
+                ele.hidden = false;
+            }
+        </script>
+
+        @using (Html.BeginForm())
+        {
+            <div class="form-horizontal">
+                <hr />
+                <div class="form-group">
+                    Week:
+                    <div class="col-md-10">
+                        @Html.DropDownList("date", new SelectList(ViewBag.PayPeriods, "PayWeekNo", "PayWeek", (int)Session["Scan_PayWeek"]), new { @class = "form-control mb-3 mt-3" })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    Employee Number:
+                    <div class="col-md-10">
+                        @Html.TextBox("emplNo", (string)Session["Scan_EmplNo"], new { @class = "form-control" })
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10 text-danger">
+                        @ViewBag.Msg
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Search" class="btn btn-secondary" onclick="showLoading()" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

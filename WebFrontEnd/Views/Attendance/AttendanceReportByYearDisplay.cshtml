@@ -1,0 +1,117 @@
+﻿@model IEnumerable<Model.YearLongAttendance>
+
+@{
+    ViewBag.Title = "Attendance Report By Year";
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "AttendanceReportByYear", "Attendance", null, new { @class = "btn btn-danger" })
+        @if (Model.Count() > 0)
+        {
+            <h2>Attendance Report for the Year of: @ViewBag.Year and the Function: @ViewBag.Function</h2>
+            <h4>Showing the number of days PRESENT throughout the month.</h4>
+            <br />
+            <div style="width: 100%; height: 100vh; overflow-y: scroll;">
+                <table class="table table-striped table-dark">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FullName)
+                        </th>
+                        <th>
+                            Days Present
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Jan)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Feb)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Mar)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Apr)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.May)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Jun)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Jul)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Aug)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Sep)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Oct)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Nov)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Dec)
+                        </th>
+                    </tr>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FullName)
+                            </td>
+                            <td>
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Jan)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Feb)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Mar)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Apr)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.May)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Jun)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Jul)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Aug)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Sep)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Oct)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Nov)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Dec)
+                            </td>
+                        </tr>
+                    }
+
+                </table>
+            </div>
+        }
+        else
+        {
+        <h3>There are no results.</h3>
+        }
+    </div>
+</div>

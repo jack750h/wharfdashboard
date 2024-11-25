@@ -1,0 +1,39 @@
+﻿
+@{
+    ViewBag.Title = "Attendance Report By Day";
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger" })
+
+        <h2>Attendance Report By Day</h2>
+
+        <div class="text-center" hidden="hidden" id="loadingGif">
+            <img src="~/content/images/loadingh.gif" style="width:30%;height:auto;" />
+        </div>
+        <script type="text/javascript">
+            function showLoading() {
+                var ele = document.getElementById('loadingGif');
+                ele.hidden = false;
+            }
+        </script>
+
+        @using (Html.BeginForm())
+        {
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                        Date: @Html.TextBox("date", null, new { @type = "date", @class = "form-control" })
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                        &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;
+                        <input type="submit" value="Submit" class="btn btn-dark" onclick="showLoading()">
+                    </div>
+                </div>
+            </div>
+            <div class="text-danger">
+                @ViewBag.Msg
+            </div>
+        }
+    </div></div>

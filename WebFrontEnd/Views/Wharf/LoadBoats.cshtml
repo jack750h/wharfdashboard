@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "Load Boats";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "ManageBoats", null, new { @class = "btn btn-danger mb-3" })
+        <h2>Load Boats by Device<h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            <div class="form-group">
+                Device
+                <div class="col-md-10">
+                    @Html.DropDownList("deviceID", new SelectList(ViewBag.Devices, "StationID", "Derscription"), new { @class = "form-control mb-3 mt-3" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Load by Device" class="btn btn-success" />
+                </div>
+            </div>
+        }
+        <br />
+        <hr />
+        <br />
+        <h2>Load Boats to ALL Devices</h2>
+        <br />
+            @Html.ActionLink("Load to All Devices", "LoadBoatsAll", null, new { @class="btn btn-success" })
+    </div>
+</div>

@@ -1,0 +1,107 @@
+﻿
+@{
+    ViewBag.Title = "Attendance";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3" })
+
+        <h2>Attendance Module</h2>
+        <br />
+        @if ((int)Session["Access"] < 2)
+        {
+            <div class="card-group">
+                <div class="card border-dark text-center">
+                    <div class="card-body">
+                        <i class="fas fa-list fa-3x"></i>
+                        @Html.ActionLink("View", "StatusList", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+
+                        <h5 class="card-title">Statuses</h5>
+                        <p class="card-text">View a list of statuses, edit statuses, and add new statuses.</p>
+                    </div>
+                </div>
+                <div class="card border-dark text-center">
+                    <div class="card-body">
+                        <i class="fas fa-user-cog fa-3x"></i>
+                        @Html.ActionLink("Edit", "EditEmployeeAttendance", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+
+                        <h5 class="card-title">Edit Employee Attendance</h5>
+                        <p class="card-text">Edit an individual employee's attendance between a provided date range.</p>
+                    </div>
+                </div>
+                <div class="card border-dark text-center">
+                    <div class="card-body">
+                        <i class="fas fa-users-cog fa-3x"></i>
+                        @Html.ActionLink("Edit", "AttendanceReportDateRange", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+
+                        <h5 class="card-title">Edit Group Attendance</h5>
+                        <p class="card-text">Edit everyone's attendance for a specific date, optionally filter down to a specific department as well.</p>
+                    </div>
+                </div>
+                <div class="card border-dark text-center">
+                    <div class="card-body">
+                        <i class="fas fa-calendar-check fa-3x"></i>
+                        @Html.ActionLink("Adjust", "ReportScheduleAdjustment", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+
+                        <h5 class="card-title">Adjust Today's Attendance</h5>
+                        <p class="card-text">Edit employee's attendance status for today.</p>
+                    </div>
+                </div>
+            </div>
+        }
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-user-clock fa-3x"></i>
+                    @Html.ActionLink("View", "IndividualAttendanceReport", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+
+                    <h5 class="card-title">View Individual Attendance</h5>
+                    <p class="card-text">View attendance for an individual employee between a provided date range.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-calendar fa-3x"></i>
+                    @Html.ActionLink("View", "AttendanceReport", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+
+                    <h5 class="card-title">Today's Attendance Report</h5>
+                    <p class="card-text">View attendance report of all employees today's date.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-calendar-day fa-3x"></i>
+                    @Html.ActionLink("View", "AttendanceReportByDay", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+
+                    <h5 class="card-title">Attendance Report By Day</h5>
+                    <p class="card-text">View historical attendance report of all employees for the provided date.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-calendar-week fa-3x"></i>
+                    @Html.ActionLink("View", "AttendanceReportByWeek", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+
+                    <h5 class="card-title">Attendance Report By Week</h5>
+                    <p class="card-text">View historical attendance report of all employees for the provided week.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="far fa-calendar fa-3x"></i>
+                    @Html.ActionLink("View", "AttendanceReportByYear", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+
+                    <h5 class="card-title">Attendance Report By Year</h5>
+                    <p class="card-text">View historical attendance report of all employees for the provided year.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,59 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger mb-3" })
+        <h2>Wharf Module</h2>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fa-solid fa-file-export fa-3x"></i>
+                    @Html.ActionLink("Go", "ExportWharfData", "Wharf", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Export Wharf Data</h5>
+                    <p class="card-text">Export wharf data to CSV.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-anchor fa-3x"></i>
+                    @Html.ActionLink("Go", "WharfTransacitons", "Wharf", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Wharf Transactions</h5>
+                    <p class="card-text">View Wharf Scale information.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-calendar-day fa-3x"></i>
+                    @Html.ActionLink("Go", "DailyDataPickDate", "Wharf", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Daily Wharf Transactions</h5>
+                    <p class="card-text">View Daily Wharf Scale information.</p>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="card-group">
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-ship fa-3x"></i>
+                    @Html.ActionLink("Go", "ManageBoats", "Wharf", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Boats</h5>
+                    <p class="card-text">Manage and add Boats.</p>
+                </div>
+            </div>
+            <div class="card border-dark text-center">
+                <div class="card-body">
+                    <i class="fas fa-search-location fa-3x"></i>
+                    @Html.ActionLink("Go", "ManageLocations", "Wharf", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+                    <h5 class="card-title">Locations</h5>
+                    <p class="card-text">Manage and add Locations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,22 @@
+﻿
+@{
+    ViewBag.Title = "Payroll";
+}
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger" })
+
+        <h2>Payroll Module</h2>
+
+        <div class="card-group">
+            <div class="card text-center">
+                <div class="card-body">
+                    <a href="/AttendanceTracker/Payroll/PayrollReportPickFunction"><i class="fas fa-file-signature fa-3x"></i></a>
+                    <h5 class="card-title">Payroll Report</h5>
+                    <p class="card-text">Generate current and historical reports on employee payroll.</p>
+                    @Html.ActionLink("Go", "PayrollReportPickFunction", null, new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

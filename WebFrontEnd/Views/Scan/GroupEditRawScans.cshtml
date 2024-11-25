@@ -1,0 +1,102 @@
+﻿@model Model.ScanFilters
+
+@{
+    ViewBag.Title = "GroupEditRawScans";
+}
+
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "GroupViewRawScans", null, new { @class = "btn btn-danger mb-3" })
+        <h2>Group Edit Raw Scans</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <hr />
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                <div class="form-group">
+                    @Html.LabelFor(model => model.StartTime, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.StartTime, new { htmlAttributes = new { @type = "time", @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.StartTime, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.EndTime, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.EndTime, new { htmlAttributes = new { @type = "time", @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.EndTime, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Status, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        <fieldset id="Status">
+                            <input type="radio" value="1" name="Status" checked="checked" /> IN
+                            &emsp;
+                            <input type="radio" value="2" name="Status" /> OUT
+                            &emsp;
+                            <input type="radio" value="3" name="Status" /> Both
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PayWeekNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownList("PayWeekNo", new SelectList(ViewBag.PayPeriods, "PayWeekNo", "PayWeek", (int)ViewBag.PayWeek), new { @class = "form-control", disabled = "disabled" })
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Date, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Date, new { htmlAttributes = new { @type = "date", @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Date, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <br />
+                <div class="card">
+                    <div class="card-body">
+                        <input type="checkbox" checked="checked" onchange="document.getElementById('FuncNo').disabled = this.checked; document.getElementById('FuncNo').value = ''" /> All Functions
+                        <br />
+                        <strong>OR</strong>
+                        <br />
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FunctionNo, htmlAttributes: new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.FunctionNo, new { htmlAttributes = new { @class = "form-control", @id = "FuncNo", @disabled = "disabled" } })
+                                @Html.ValidationMessageFor(model => model.FunctionNo, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @*<br />
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FirstOrAll, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        <fieldset id="FirstOrAll">
+                            <input type="radio" value="1" name="FirstOrAll" /> First
+                            &emsp;
+                            <input type="radio" value="2" name="FirstOrAll" checked="checked" /> All
+                        </fieldset>
+                    </div>
+                </div>*@
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10 text-danger">
+                        @ViewBag.Msg
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Save" class="btn btn-primary" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,58 @@
+﻿@model Model.Employee
+
+@{
+    ViewBag.Title = "Edit Attendance";
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger" })
+        <h2>Edit Employee Attendance:</h2>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $("#FullName").autocomplete({
+                    source: function (request, response) {
+                        $.ajax({
+                            url: "http://192.168.1.114/attendancetracker/Attendance/GetEmployees1",
+                            type: "POST",
+                            dataType: "json",
+                            data: { Prefix: request.term },
+                            success: function (data) {
+                                response($.map(data, function (item) {
+                                    return { label: item.FullName, value: item.FullName };
+                                }))
+
+                            }
+                        })
+                    },
+                    messages: {
+                        noResults: "", results: ""
+                    }
+                });
+            })
+        </script>
+        @using (Html.BeginForm())
+        {
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                        Start Date: @Html.TextBox("startDate", (string)ViewBag.StartDate.ToString("yyyy-MM-dd"), new { @type = "date", @class = "form-control" })
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                        End Date: @Html.TextBox("endDate", (string)ViewBag.EndDate.ToString("yyyy-MM-dd"), new { @type = "date", @class = "form-control" })
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                        Employee Number: @Html.EditorFor(model => model.FullName, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                        &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;
+                        <input type="submit" value="Select" class="btn btn-secondary">
+                    </div>
+                </div>
+            </div>
+            <div class="text-danger">
+                @ViewBag.Msg
+            </div>
+        }
+        </div></div>

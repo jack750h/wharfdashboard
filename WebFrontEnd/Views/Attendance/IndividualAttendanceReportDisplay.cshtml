@@ -1,0 +1,151 @@
+﻿@using Model
+@model Model.IndividualDetails
+
+@{
+    ViewBag.Title = "Individual Attendance Report Display";
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "IndividualAttendanceReport", null, new { @class = "btn btn-danger" })
+
+        @if (Model.In == 0 && Model.Out == 0 && Model.Other == 0)
+        {
+            <h3>There are no results.</h3>
+        }
+        else
+        {
+            <h2>Individual Attendance Report Display</h2>
+
+            <table class="table table-striped table-dark">
+                <tr>
+                    <th>
+                        Employee Number
+                    </th>
+                    <th>
+                        Amount of Days Present
+                    </th>
+                    <th>
+                        Amount of Days Absent
+                    </th>
+                    <th>
+                        Amount of Days Other(Late, Left Early, Emergency, etc.)
+                    </th>
+                    <th>
+                        From Date
+                    </th>
+                    <th>
+                        To Date
+                    </th>
+                </tr>
+
+                <tr>
+                    <td>
+                        @Html.DisplayFor(Model => Model.EmplNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model => Model.In)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model => Model.Out)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model => Model.Other)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model => Model.StartDate)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(Model => Model.EndDate)
+                    </td>
+                </tr>
+            </table>
+
+            <br />
+
+            if ((int)ViewBag.AbsentDaysCount > 0)
+            {
+                <div style="height:40vh; overflow-y:scroll;">
+                <table class="table table-striped table-dark">
+                    <tr>
+                        <th>
+                            Status
+                        </th>
+                        <th>
+                            On Day
+                        </th>
+                    </tr>
+                    @foreach (var item in (List<DateTime>)ViewBag.AbsentDays)
+                    {
+                        <tr>
+                            <td>
+                                Absent
+                            </td>
+                            <td>
+                                @item.Date.ToString("MMMM dd, yyyy")
+                            </td>
+                        </tr>
+                    }
+                </table>
+        </div>
+            }
+
+            <br />
+
+            if ((int)ViewBag.OTCountCount > 0)
+            {
+                <div style="height:20vh; overflow-y:scroll;">
+                <table class="table table-striped table-dark table-sm">
+                    <tr>
+                        <th>
+                            Status
+                        </th>
+                        <th>
+                            Amount
+                        </th>
+                    </tr>
+                    @foreach (var item in (List<OtherDaysCount>)ViewBag.OtherDaysCount)
+                    {
+                        <tr>
+                            <td>
+                                @item.Status
+                            </td>
+                            <td>
+                                @item.StatusCount
+                            </td>
+                        </tr>
+                    }
+                </table>
+        </div>
+            }
+
+            <br />
+
+            if ((int)ViewBag.OTCount > 0)
+            {
+                <div style="height:40vh; overflow-y:scroll;">
+                <table class="table table-striped table-dark">
+                    <tr>
+                        <th>
+                            Status
+                        </th>
+                        <th>
+                            On Day
+                        </th>
+                    </tr>
+                    @foreach (var item in (List<OtherDays>)ViewBag.OtherDays)
+                    {
+                        <tr>
+                            <td>
+                                @item.Status
+                            </td>
+                            <td>
+                                @item.Date.ToString("MMMM dd, yyyy")
+                            </td>
+                        </tr>
+                    }
+                </table>
+        </div>
+            }
+        }
+    </div></div>

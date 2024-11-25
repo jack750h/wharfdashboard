@@ -1,0 +1,34 @@
+﻿
+@{
+    ViewBag.Title = "Daily Wharf Data";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger mb-3" })
+        <h2>Daily Wharf Data</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            <div class="form-horizontal">
+                <div class="form-group">
+                    Date
+                    <div class="col">
+                        @Html.TextBox("date", null, new { @type = "date", @class = "form-control mb-3 mt-3" })
+                    </div>
+                </div>
+
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col">
+                        <input type="submit" value="Search" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

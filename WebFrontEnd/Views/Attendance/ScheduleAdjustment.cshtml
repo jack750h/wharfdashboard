@@ -1,0 +1,43 @@
+﻿@model Model.Attendance
+
+@{
+    ViewBag.Title = "Attendance Adjustment";
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "AttendanceReport", "Attendance", null, new { @class = "btn btn-danger" })
+        <h2>Attendance Adjustment</h2>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                <hr />
+                <h2>For Employee Number: @ViewBag.EmplNo</h2>
+                @Html.Hidden("EmplNo", (int)ViewBag.EmplNo)
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Status, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownList("StatusID", new SelectList(ViewBag.Statuses, "StatusID", "StatusName"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <br />
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Submit" class="btn btn-secondary" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-10 text-danger">
+                        @ViewBag.Msg
+                    </div>
+                </div>
+            </div>
+        }
+        </div></div>

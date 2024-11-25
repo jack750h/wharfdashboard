@@ -1,0 +1,72 @@
+﻿@using Model;
+@{
+    ViewBag.Title = "Group Date Select";
+}
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger mb-3" })
+        <h2>Group Date Select</h2>
+
+        @using (Html.BeginForm())
+        {
+            <div class="form-horizontal">
+                <hr />
+                <div class="text-center" hidden="hidden" id="loadingGif">
+                    <img src="~/content/images/loadingh.gif" style="width:30%;height:auto;" />
+                </div>
+                <script type="text/javascript">
+                    function showLoading() {
+                        var ele = document.getElementById('loadingGif');
+                        ele.hidden = false;
+                    }
+                </script>
+                <div class="form-group">
+                    Week:
+                    <div class="col-md-10">
+                        @Html.DropDownList("payWeekNo", new SelectList(ViewBag.PayPeriods, "PayWeekNo", "PayWeek"), new { @class = "form-control mb-3 mt-3" })
+                    </div>
+                </div>
+
+                <script type="text/javascript">
+                    function selects() {
+                        var ele = document.getElementsByName('emps');
+                        for (var i = 0; i < ele.length; i++) {
+                            if (ele[i].type == 'checkbox')
+                                ele[i].checked = true;
+                        }
+                    }
+                    function deselect() {
+                        var ele = document.getElementsByName('emps');
+                        for (var i = 0; i < ele.length; i++) {
+                            if (ele[i].type == 'checkbox')
+                                ele[i].checked = false;
+
+                        }
+                    }
+                </script>
+
+                <input type="button" onClick="selects()" class="btn btn-outline-success mb-3" value="Select All" />
+                <input type="button" onClick="deselect()" class="btn btn-outline-danger mb-3" value="Deselect All" />
+                <br />
+                <div style="border: 2px solid #ccc; width: 400px; height: 400px; overflow-y: scroll;">
+                    @foreach (var item in (List<Employee>)ViewBag.Employees)
+                    {
+                        <input type="checkbox" checked="checked" name="emps" value="@item.EmplNo" id="@item.EmplNo" /> @item.FullName <br />
+                    }
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10 text-danger">
+                        @ViewBag.Msg
+                    </div>
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Search" class="btn btn-secondary" onclick="showLoading()" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

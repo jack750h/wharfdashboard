@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Cape Bald Packers LTD</title>
+    <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <script src="~/Scripts/modernizr-2.6.2.js"></script>
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.11.4/themes/smoothness/jquery-ui.css">
+    <script src="//code.jquery.com/jquery-1.10.2.js"></script>
+    <script src="//code.jquery.com/ui/1.11.4/jquery-ui.js"></script>
+    <script src="https://kit.fontawesome.com/d37d621ca1.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-sm navbar-dark fixed-top bg-dark">
+        <div class="container">
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        @Html.ActionLink("Home", "Index", "Home", null, new { @class = "nav-link active" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Attendance", "Index", "Attendance", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Wharf", "Index", "Wharf", null, new { @class = "nav-link" })
+                    </li>
+                    @*<li class="nav-item">
+                        @Html.ActionLink("Bonus", "Index", "Bonus", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Costing", "Index", "Costing", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Labour", "Index", "Labour", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Payroll", "Index", "Payroll", null, new { @class = "nav-link" })
+                    </li>
+                    <li class="nav-item">
+                        @Html.ActionLink("Scans", "Index", "Scan", null, new { @class = "nav-link" })
+                    </li>*@
+                </ul>
+            </div>
+            <div class="collapse navbar-collapse justify-content-end">
+                @Html.ActionLink("Cape Bald Packers LTD", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+
+                @if (Session["Username"] != null)
+                {
+                    @Html.ActionLink("Logout", "Index", "Login", null, new { @class = "btn btn-danger pull-right text-right justify-content-end", @style = "float:right;" })
+                }
+                else
+                {
+                    @Html.ActionLink("Login", "Index", "Login", null, new { @class = "btn btn-info pull-right text-right justify-content-end", @style = "float:right;" })
+                }
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content">
+        <br /><br /><br />
+        @RenderBody()
+        <hr />
+        <footer style="text-align:center;">
+            <p>&copy; @DateTime.Now.Year - Advatek Systems Dieppe</p>
+        </footer>
+    </div>
+
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+</body>
+</html>

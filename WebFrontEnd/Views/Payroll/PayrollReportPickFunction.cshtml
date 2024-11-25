@@ -1,0 +1,54 @@
+﻿@model Model.Function
+
+@{
+    ViewBag.Title = "Payroll Report";
+}
+<br />
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Payroll", null, new { @class = "btn btn-danger" })
+        <h2>Select a Function:</h2>
+        <div class="text-center" hidden="hidden" id="loadingGif">
+            <img src="~/content/images/loadingh.gif" style="width:30%;height:auto;" />
+        </div>
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $("#Description").autocomplete({
+                    source: function (request, response) {
+                        $.ajax({
+                            url: "http://192.168.1.114/attendancetracker/Payroll/GetFuncNames",
+                            type: "POST",
+                            dataType: "json",
+                            data: { Prefix: request.term },
+                            success: function (data) {
+                                response($.map(data, function (item) {
+                                    return { label: item.Description, value: item.Description };
+                                }))
+
+                            }
+                        })
+                    },
+                    messages: {
+                        noResults: "", results: ""
+                    }
+                });
+            })
+
+            function showLoading() {
+                var ele = document.getElementById('loadingGif');
+                ele.hidden = false;
+            }
+        </script>
+        @using (Html.BeginForm())
+        {
+            <div>
+                Function: @Html.EditorFor(model => model.Description, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+            <br />
+            <input type="submit" value="Submit" class="btn btn-dark" onclick="showLoading()">
+        }
+        <div class="text-danger">
+            @ViewBag.Msg
+        </div>
+    </div>
+</div>

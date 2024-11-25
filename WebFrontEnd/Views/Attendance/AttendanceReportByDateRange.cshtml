@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Model.Attendance>
+
+@{
+    ViewBag.Title = "Edit Attendance By Date Range";
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "AttendanceReportDateRange", null, new { @class = "btn btn-danger" })
+        <h2>Edit Attendance By Date Range</h2>
+        @using (Html.BeginForm())
+        {
+            @Html.Hidden("startDate", (DateTime)ViewBag.Start)
+            @Html.Hidden("endDate", (DateTime)ViewBag.End)
+            @Html.Hidden("state", (int)ViewBag.State)
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                        @Html.DropDownList("functionID", new SelectList(ViewBag.Functions, "FunctionNo", "Description"), new { @class = "form-control" })
+                    </div>
+                    <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                        <input type="submit" value="Filter by Function" class="btn btn-dark">
+                    </div>
+                </div>
+            </div>
+        }
+        <br />
+        <br />
+        <table class="table table-striped table-dark">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.EmplNo)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.FullName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Date)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Status)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.EmplNo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FullName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Date)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Status)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "EditAttendanceRecord", new { id = item.AttendanceID, start = (DateTime)ViewBag.Start, end = (DateTime)ViewBag.End, state = (int)ViewBag.State }, new { @class = "btn btn-secondary" })
+                    </td>
+                </tr>
+            }
+
+        </table>
+        </div></div>

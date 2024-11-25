@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Model.Attendance>
+
+@{
+    ViewBag.Title = "Individual Attendance List";
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "EditEmployeeAttendance", null, new { @class = "btn btn-danger" })
+        <h2>Individual Attendance List</h2>
+        <br />
+        @if (Model.Count() > 0)
+        {
+            <table class="table table-striped table-dark">
+                <tr>
+                    <th>
+                        @Html.DisplayNameFor(model => model.EmplNo)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.FullName)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Date)
+                    </th>
+                    <th>
+                        @Html.DisplayNameFor(model => model.Status)
+                    </th>
+                    <th></th>
+                </tr>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.EmplNo)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.FullName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Date)
+                        </td>
+
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Status)
+                        </td>
+
+                        <td>
+                            @Html.ActionLink("Edit", "EditAttendanceRecord", new { id = item.AttendanceID, start = (DateTime)ViewBag.Start, end = (DateTime)ViewBag.End, state = (int)ViewBag.State }, new { @class = "btn btn-secondary" })
+                        </td>
+                    </tr>
+                }
+
+            </table>
+        }
+        else
+        {
+            <h3>There are no results.</h3>
+        }
+        </div></div>

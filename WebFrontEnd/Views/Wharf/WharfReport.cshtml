@@ -1,0 +1,35 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "WharfReport";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Wharf", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Wharf Report</h2>
+        <br />
+        <div class="container">
+            <div class="row text-center mb-3">
+                <div class="col">
+                    @Html.ActionLink("Filter by Dates", "FilterByDates", null, new { @class = "btn btn-secondary" })
+                </div>
+                <div class="col">
+                    @Html.ActionLink("Filter by Sequence Number", "FilterBySequence", null, new { @class = "btn btn-secondary" })
+                </div>
+                <div class="col">
+                    @Html.ActionLink("Filter by Wharf", "FilterByWharf", null, new { @class = "btn btn-secondary" })
+                </div>
+            </div>
+        </div>
+        @if ((int)ViewBag.Count > 0)
+        {
+            <div class="text-center">
+                @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+            </div>
+        }
+        else
+        {
+            <h3>There are no results.</h3>
+        }
+    </div>
+</div>

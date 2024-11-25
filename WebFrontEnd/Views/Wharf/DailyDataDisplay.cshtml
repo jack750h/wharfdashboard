@@ -1,0 +1,29 @@
+﻿@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Daily Wharf Data";
+}
+
+<h2>Daily Wharf Data</h2>
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "DailyDataPickDate", "Wharf", null, new { @class = "btn btn-danger mb-3", @style = "display:block;" })
+        <h2 class="card-text text-center">Wharf Report</h2>
+        <div class="container">
+            <div class="row text-center mb-3">
+                <div class="col">
+                    @Html.ActionLink("Filter Wharf Data", "DailyDataDateRange", null, new { @class = "btn btn-secondary" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<div class="card border-dark">
+    <div class="card-body text-center">
+        <div class="text-center">
+            @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+        </div>
+    </div>
+</div>

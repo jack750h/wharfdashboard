@@ -1,0 +1,55 @@
+﻿
+@{
+    ViewBag.Title = "Daily Wharf Data DateRange";
+}
+
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "DailyDataPickDate", null, new { @class = "btn btn-danger mb-3" })
+        <h2>Wharf Data by Date Range</h2>
+        <br />
+        @using (Html.BeginForm())
+        {
+            <div class="form-horizontal">
+                <div class="form-group">
+                    Start Date
+                    <div class="col">
+                        @Html.TextBox("start", null, new { @type = "date", @class = "form-control mb-3 mt-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    End Date
+                    <div class="col">
+                        @Html.TextBox("end", null, new { @type = "date", @class = "form-control mb-3 mt-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    Sequence Number
+                    <div class="col">
+                        @Html.DropDownList("sequence", new SelectList(ViewBag.SequenceNumbers), new { @class = "form-control mb-3 mt-3" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    Wharf
+                    <div class="col">
+                        @Html.DropDownList("wharfID", new SelectList(ViewBag.Locations, "LocationID", "LocationName"), new { @class = "form-control mb-3 mt-3" })
+                    </div>
+                </div>
+
+                <br />
+                <div class="text-danger">
+                    @ViewBag.Msg
+                </div>
+                <br />
+                <div class="form-group">
+                    <div class="col">
+                        <input type="submit" value="Filter" class="btn btn-success" />
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

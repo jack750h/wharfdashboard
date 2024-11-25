@@ -1,0 +1,95 @@
+﻿@model IEnumerable<Model.Scan>
+
+@{
+    ViewBag.Title = "View Group Raw Scans";
+}
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "GroupDateSelect", null, new { @class = "btn btn-danger mb-3", onclick = "return confirm('If any changes were made be sure you did a rollback! Are you sure you want to go back?');" })
+        @Html.ActionLink("Rollback", "RollBackWeek", null, new { @class = "btn btn-info pull-right text-light text-right justify-content-end", @style = "float:right;", onclick = $"return confirm('Are you sure you want to rollback to {ViewBag.StartDate}?');" })
+        <br />
+        <h2>Viewing Group Raw Scans</h2>
+        @Html.ActionLink("Add New Scans", "GroupAddRawScan", null, new { @class = "btn btn-primary mt-3 mb-3" })
+        @Html.ActionLink("Edit Scans", "GroupEditRawScans", null, new { @class = "btn btn-warning mt-3 mb-3" })
+        @Html.ActionLink("Delete Scans", "GroupDeleteRawScans", null, new { @class = "btn btn-danger mt-3 mb-3" })
+
+        @if ((int)ViewBag.Count > 0)
+        {
+            <div style="width: 100%; height: 100vh; overflow-y: scroll;">
+                <table class="table table-striped table-dark">
+                    <tr>
+                        <th>
+                            @Html.DisplayNameFor(model => model.CardNo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Status)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ScaniTime)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ScanDate)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.WorkDay)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.FunctionNo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.ClockNo)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.InsDateTime)
+                        </th>
+                        <th>
+                            @Html.DisplayNameFor(model => model.Source)
+                        </th>
+                        <th></th>
+                    </tr>
+
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CardNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Status)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DisplayScanTime)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.DisplayScanDate)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.WorkDay)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.FunctionNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.ClockNo)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.InsDateTime)
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.Source)
+                            </td>
+                            <td>
+                                @Html.ActionLink("Flip Status", "GroupFlipRawScanStatus", new { emplNo = item.EmplNo, workDay = item.WorkDay, clockNo = item.ClockNo, funcNo = item.FunctionNo, cardNo = item.CardNo, payWeekNo = item.PayWeekNo, scaniTime = item.ScaniTime, oldStatus = item.Status, scanDate = item.ScanDate }, new { @class = "btn btn-info", onclick = "return confirm('Are you sure you want to flip the Status of that scan?');" })
+                            </td>
+                        </tr>
+                    }
+
+                </table>
+            </div>
+        }
+        else
+        {
+            <h2 class="text-center">There are no results.</h2>
+        }
+    </div>
+</div>

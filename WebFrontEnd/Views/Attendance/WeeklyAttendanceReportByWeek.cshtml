@@ -1,0 +1,30 @@
+﻿@using ReportViewerForMvc;
+@{
+    ViewBag.Title = "Attendance Report By Week";
+}
+<br />
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "AttendanceReportByWeek", "Attendance", null, new { @class = "btn btn-danger" })
+        <br />
+        <br />
+        <div class="text-center">
+            @using (Html.BeginForm())
+            {
+                @Html.Hidden("beginningOfWeek", (DateTime)ViewBag.Start)
+                @Html.Hidden("endOfWeek", (DateTime)ViewBag.End)
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                            @Html.DropDownList("functionID", new SelectList(ViewBag.Functions, "FunctionNo", "Description"), new { @class = "form-control" })
+                        </div>
+                        <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                            <input type="submit" value="Filter by Function" class="btn btn-dark">
+                        </div>
+                    </div>
+                </div>
+            }
+            <br /><br />
+            @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+        </div>
+        </div></div>

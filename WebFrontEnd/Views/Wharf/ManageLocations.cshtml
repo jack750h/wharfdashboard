@@ -1,0 +1,46 @@
+﻿@model IEnumerable<Model.WharfLocation>
+
+@{
+    ViewBag.Title = "Manage Locations";
+}
+<div class="card border-dark">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", null, new { @class = "btn btn-danger mb-3" })
+        <h2>Manage Locations</h2>
+        <br />
+        <p>
+            @Html.ActionLink("Create New", "AddLocation", null, new { @class="btn btn-info" })
+        </p>
+        <table class="table table-dark table-striped">
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.LocationID)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.LocationName)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Description)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LocationID)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.LocationName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Description)
+                    </td>
+                    <td>@Html.ActionLink("Edit","EditLocation", new { id = item.LocationID }, new { @class="btn btn-warning" })</td>
+                </tr>
+            }
+
+        </table>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+﻿
+@{
+    ViewBag.Title = "Scans";
+}
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger" })
+
+        <h2>Scan Module</h2>
+
+        <div class="card-group">
+            <div class="card text-center">
+                <div class="card-body">
+                    <a href="/AttendanceTracker/Scan/DateEmplSelect"><i class="fas fa-barcode fa-3x"></i></a>
+                    <h5 class="card-title">Raw Scans</h5>
+                    <p class="card-text">View, add, edit, and delete raw scans for a specified employee for a specified pay week.</p>
+                    @Html.ActionLink("Go", "DateEmplSelect", null, new { @class = "btn btn-primary" })
+                </div>
+            </div>
+            <div class="card text-center">
+                <div class="card-body">
+                    <a href="/AttendanceTracker/Scan/GroupDateSelect"><i class="far fa-object-group fa-3x"></i></a>
+                    <h5 class="card-title">Group Raw Scans</h5>
+                    <p class="card-text">View, add, edit, and delete raw scans for a specified pay week.</p>
+                    @Html.ActionLink("Go", "GroupDateSelect", null, new { @class = "btn btn-primary" })
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

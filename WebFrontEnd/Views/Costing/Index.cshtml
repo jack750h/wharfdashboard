@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewBag.Title = "Costing";
+}
+<div class="card">
+    <div class="card-body">
+        @Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger" })
+
+        <h2>Costing Module</h2>
+
+        <div class="text-center" hidden="hidden" id="loadingGif">
+            <img src="~/content/images/loadingh.gif" style="width:30%;height:auto;" />
+        </div>
+        <script type="text/javascript">
+            function showLoading() {
+                var ele = document.getElementById('loadingGif');
+                ele.hidden = false;
+            }
+        </script>
+
+        <div class="card-group">
+            <div class="card text-center">
+                <div class="card-body">
+                    <a href="/Costing/CostingReport"><i class="fas fa-file-contract fa-3x"></i></a>
+                    <h5 class="card-title">Costing Report</h5>
+                    <p class="card-text">Generate current and historical reports on department costing.</p>
+                    @Html.ActionLink("Go", "CostingReport", null, new { @class = "btn btn-primary", @onclick = "showLoading()" })
+                </div>
+            </div>
+        </div>
+    </div></div>
