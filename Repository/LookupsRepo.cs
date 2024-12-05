@@ -59,6 +59,24 @@ namespace Repository
             return info;
         }
 
+        public List<string> GetVendors()
+        {
+            List<string> info = new List<string>();
+
+            DataTable dt = db.GetData("SELECT CONCAT(BoatID, ' - ', BoatName) AS Vendor FROM Boat", null, CommandType.Text);
+            info.Add(
+                    "0 - All Vendors"
+                    );
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(
+                    row["Vendor"].ToString()
+                    );
+            }
+
+            return info;
+        }
+
         public List<Function> GetFunctions()
         {
             List<Function> functions = new List<Function>();

@@ -105,13 +105,14 @@ namespace Repository
             return info;
         }
 
-        public List<DailyWharfBoatInfo> GetDailyWharfBoatInfo(DateTime date)
+        public List<DailyWharfBoatInfo> GetDailyWharfBoatInfo(DateTime date, string vendor)
         {
             List<DailyWharfBoatInfo> info = new List<DailyWharfBoatInfo>();
 
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@dDate", SqlDbType.Date, 0, date, ParameterDirection.Input)
+                new ParmStruct("@dDate", SqlDbType.Date, 0, date, ParameterDirection.Input),
+                new ParmStruct("@Vendor", SqlDbType.VarChar, 200, vendor, ParameterDirection.Input)
             };
 
             DataTable dt = db.GetData("sp_WharfBoatsReceiving_Daily", parms);
@@ -135,13 +136,14 @@ namespace Repository
             return info;
         }
         
-        public List<DailyWharfInfo> GetDailyWharfInfo(DateTime date)
+        public List<DailyWharfInfo> GetDailyWharfInfo2(DateTime date, string vendor)
         {
             List<DailyWharfInfo> info = new List<DailyWharfInfo>();
 
             List<ParmStruct> parms = new List<ParmStruct>
             {
-                new ParmStruct("@dDate", SqlDbType.Date, 0, date, ParameterDirection.Input)
+                new ParmStruct("@dDate", SqlDbType.Date, 0, date, ParameterDirection.Input),
+                new ParmStruct("@Vendor", SqlDbType.VarChar, 200, vendor, ParameterDirection.Input)
             };
 
             DataTable dt = db.GetData("sp_WharfReceiving_Daily", parms);
@@ -236,6 +238,27 @@ namespace Repository
             };
 
             DataTable dt = db.GetData("spGetWharfInfoByDates", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateWharfInfo(row));
+            }
+
+            return info;
+        }
+        
+        public List<WharfInfo> GetWharfInfoByDatesVendor(DateTime start, DateTime end, string vendor)
+        {
+            List<WharfInfo> info = new List<WharfInfo>();
+
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@Start", SqlDbType.DateTime, 0, start, ParameterDirection.Input),
+                new ParmStruct("@End", SqlDbType.DateTime, 0, end, ParameterDirection.Input),
+                new ParmStruct("@Vendor", SqlDbType.VarChar, 200, vendor, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetWharfInfoByDatesVendor", parms);
 
             foreach (DataRow row in dt.Rows)
             {

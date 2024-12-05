@@ -19,6 +19,13 @@
                 </div>
 
                 <br />
+                <div class="form-group">
+                    Vendor
+                    <div class="col">
+                        @Html.DropDownList("vendor", new SelectList(ViewBag.Vendors), new { @class = "form-control mb-3 mt-3" })
+                    </div>
+                </div>
+                <br />
                 <div class="text-danger">
                     @ViewBag.Msg
                 </div>

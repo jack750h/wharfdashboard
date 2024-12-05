@@ -51,12 +51,13 @@ namespace WebFrontEnd.Controllers
             }
             else
             {
+                ViewBag.Vendors = lookups.GetVendors();
                 return View();
             }
         }
 
         [HttpPost]
-        public ActionResult DailyDataPickDate(DateTime? date)
+        public ActionResult DailyDataPickDate(DateTime? date, string vendor)
         {
             if (Session["Username"] == null)
             {
@@ -75,7 +76,7 @@ namespace WebFrontEnd.Controllers
                     return View();
                 }
 
-                ViewBag.ReportViewer = GenerateDailyWharfReport(service.GetDailyWharfBoatInfo(date.Value), service.GetDailyWharfInfo(date.Value), date.Value.ToString("yyyy-MM-dd"));
+                ViewBag.ReportViewer = GenerateDailyWharfReport(service.GetDailyWharfBoatInfo(date.Value, vendor), service.GetDailyWharfInfo2(date.Value, vendor), date.Value.ToString("yyyy-MM-dd"));
 
                 return View("DailyDataDisplay");
             }
@@ -219,6 +220,53 @@ namespace WebFrontEnd.Controllers
                 ViewBag.SequenceNumbers = lookups.GetSequenceNumbers();
 
                 List<WharfInfo> info = service.GetWharfInfoBySeqNum(sequence);
+                ViewBag.Count = info.Count;
+                ViewBag.ReportViewer = GenerateWharfReport(info);
+
+                return View("WharfReport");
+            }
+        }
+
+        public ActionResult FilterByDatesVendor()
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Permission", "Login");
+            }
+            else
+            {
+                ViewBag.Vendors = lookups.GetVendors();
+                return View();
+            }
+        }
+
+        [HttpPost]
+        public ActionResult FilterByDatesVendor(DateTime? start, DateTime? end, string vendor)
+        {
+            if (Session["Username"] == null)
+            {
+                return RedirectToAction("Permission", "Login");
+            }
+            else
+            {
+                if (!start.HasValue || !end.HasValue)
+                {
+                    ViewBag.Msg = "Both Dates are required!";
+                    return View();
+                }
+                end = end.Value.AddHours(23).AddMinutes(59).AddSeconds(59);
+                if (start.Value > DateTime.Now || end.Value > DateTime.Now.AddDays(1))
+                {
+                    ViewBag.Msg = "Neither Date cannot be in the future!";
+                    return View();
+                }
+                if (start >= end)
+                {
+                    ViewBag.Msg = "Start Date cannot be ahead of the End Date";
+                    return View();
+                }
+
+                List<WharfInfo> info = service.GetWharfInfoByDatesVendor(start.Value, end.Value, vendor);
                 ViewBag.Count = info.Count;
                 ViewBag.ReportViewer = GenerateWharfReport(info);
 

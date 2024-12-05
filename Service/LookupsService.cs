@@ -32,6 +32,11 @@ namespace Service
             return repo.GetSequenceNumbers();
         }
 
+        public List<string> GetVendors()
+        {
+            return repo.GetVendors();
+        }
+
         public List<Employee> GetEmployees()
         {
             return repo.GetEmployees();

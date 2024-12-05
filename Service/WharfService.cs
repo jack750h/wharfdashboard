@@ -33,9 +33,9 @@ namespace Service
             return repo.GetDataForExportByWharf(date, wharfID);
         }
 
-        public List<DailyWharfBoatInfo> GetDailyWharfBoatInfo(DateTime date)
+        public List<DailyWharfBoatInfo> GetDailyWharfBoatInfo(DateTime date, string vendor)
         {
-            return repo.GetDailyWharfBoatInfo(date);
+            return repo.GetDailyWharfBoatInfo(date, vendor);
         }
 
         public List<DailyWharfBoatInfo> GetDailyWharfBoatInfo(DateTime start, DateTime end, int wharfID, string seqNo)
@@ -48,14 +48,19 @@ namespace Service
             return repo.GetDailyWharfInfo(start, end, wharfID, seqNo);
         }
 
-        public List<DailyWharfInfo> GetDailyWharfInfo(DateTime date)
+        public List<DailyWharfInfo> GetDailyWharfInfo2(DateTime date, string vendor)
         {
-            return repo.GetDailyWharfInfo(date);
+            return repo.GetDailyWharfInfo2(date, vendor);
         }
 
         public List<WharfInfo> GetWharfInfoByDates(DateTime start, DateTime end)
         {
             return repo.GetWharfInfoByDates(start, end);
+        }
+        
+        public List<WharfInfo> GetWharfInfoByDatesVendor(DateTime start, DateTime end, string vendor)
+        {
+            return repo.GetWharfInfoByDatesVendor(start, end, vendor);
         }
 
         public List<WharfInfo> GetWharfInfoBySeqNum(string seqNum)

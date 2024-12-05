@@ -309,6 +309,7 @@
     <Content Include="Views\Wharf\DailyDataPickDate.cshtml" />
     <Content Include="Views\Wharf\DailyDataDateRange.cshtml" />
     <Content Include="Views\Wharf\ExportWharfData.cshtml" />
+    <Content Include="Views\Wharf\FilterByDatesVendor.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
